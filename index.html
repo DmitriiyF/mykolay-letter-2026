@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Письмо Святому Миколаю</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Playfair+Display:ital,wght@0,600;1,500&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  /* ====== CONFIG: куда отправлять (необязательно) ====== */
+  /* Email и Telegram задаются в JS-блоке CONFIG внизу файла */
+
+  #mk-root, #mk-root * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; }
+  body {
+    background: radial-gradient(ellipse at top, #1b2a5c 0%, #0d1535 55%, #070b20 100%) fixed;
+    font-family: 'Nunito', sans-serif;
+    color: #2b1d12;
+    overflow-x: hidden;
+  }
+  #mk-snow { position: fixed; inset: 0; pointer-events: none; z-index: 1; }
+  #mk-stars { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+  .mk-star { position: absolute; width: 3px; height: 3px; background: #fff; border-radius: 50%; animation: mk-twinkle 3s infinite ease-in-out; }
+  @keyframes mk-twinkle { 0%,100% { opacity: .15; transform: scale(.8);} 50% { opacity: 1; transform: scale(1.3);} }
+
+  #mk-root { position: relative; z-index: 2; max-width: 760px; margin: 0 auto; padding: 28px 16px 70px; }
+
+  .mk-garland { height: 46px; margin: 0 -16px 8px; display: flex; justify-content: space-around; align-items: flex-start;
+    background: radial-gradient(circle at 50% -60%, transparent 62%, #2a6b3a 63%, #2a6b3a 66%, transparent 67%) 0 0 / 120px 46px repeat-x; }
+  .mk-bulb { width: 14px; height: 20px; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; margin-top: 22px; animation: mk-glow 2s infinite alternate; }
+  .mk-bulb:nth-child(4n+1) { background: #ff4d5e; box-shadow: 0 0 14px #ff4d5e; }
+  .mk-bulb:nth-child(4n+2) { background: #ffd84d; box-shadow: 0 0 14px #ffd84d; animation-delay: .4s; }
+  .mk-bulb:nth-child(4n+3) { background: #5ee08a; box-shadow: 0 0 14px #5ee08a; animation-delay: .8s; }
+  .mk-bulb:nth-child(4n+4) { background: #5ab4ff; box-shadow: 0 0 14px #5ab4ff; animation-delay: 1.2s; }
+  @keyframes mk-glow { from { opacity: .45; } to { opacity: 1; } }
+
+  .mk-title { text-align: center; color: #fff; margin: 10px 0 22px; }
+  .mk-title h1 { font-family: 'Playfair Display', serif; font-style: italic; font-weight: 600; font-size: clamp(30px, 6vw, 46px); margin: 0 0 6px;
+    text-shadow: 0 0 24px rgba(255,216,120,.55); }
+  .mk-title p { margin: 0; color: #c9d3ff; font-size: 16px; }
+  .mk-miko { font-size: 54px; display: block; animation: mk-float 4s infinite ease-in-out; }
+  @keyframes mk-float { 0%,100% { transform: translateY(0) rotate(-3deg);} 50% { transform: translateY(-8px) rotate(3deg);} }
+
+  .mk-paper {
+    position: relative; background: #fbf1d9;
+    background-image: repeating-linear-gradient(transparent 0 33px, rgba(150,110,60,.16) 33px 34px),
+                      radial-gradient(ellipse at 20% 0%, #fff9e8 0%, transparent 60%);
+    border-radius: 6px; padding: 38px 34px 34px; border: 1px solid #d8bf8a;
+    box-shadow: 0 20px 60px rgba(0,0,0,.55), inset 0 0 60px rgba(180,130,60,.18);
+    animation: mk-in .9s cubic-bezier(.2,.9,.3,1.1) both;
+  }
+  @keyframes mk-in { from { opacity: 0; transform: translateY(40px) rotate(-1.5deg);} to { opacity: 1; transform: none;} }
+  .mk-paper::before, .mk-paper::after { content: '❄'; position: absolute; color: rgba(190,40,50,.55); font-size: 26px; top: 12px; }
+  .mk-paper::before { left: 14px; } .mk-paper::after { right: 14px; }
+
+  .mk-hello { font-family: 'Caveat', cursive, sans-serif; font-size: 34px; font-weight: 700; color: #a3202c; margin: 0 0 6px; }
+  .mk-lead { font-family: 'Caveat', cursive, sans-serif; font-size: 23px; line-height: 1.35; margin: 0 0 20px; color: #4a3220; }
+
+  .mk-field { margin-bottom: 18px; }
+  .mk-field label { display: block; font-family: 'Caveat', cursive, sans-serif; font-size: 23px; font-weight: 700; color: #7a2a1f; margin-bottom: 2px; }
+  .mk-row { display: grid; grid-template-columns: 2fr 1fr 2fr; gap: 14px; }
+  @media (max-width: 560px) { .mk-row { grid-template-columns: 1fr; } .mk-paper { padding: 34px 18px 26px; } }
+
+  #mk-root input[type=text], #mk-root input[type=number], #mk-root textarea {
+    width: 100%; background: rgba(255,255,255,.55); border: 1.5px dashed #c9a96b; border-radius: 8px;
+    padding: 10px 12px; font-family: 'Caveat', cursive, sans-serif; font-size: 24px; color: #1f2d6b; outline: none;
+    transition: border-color .2s, box-shadow .2s, background .2s; resize: vertical;
+  }
+  #mk-root textarea { min-height: 92px; line-height: 1.3; }
+  #mk-root input:focus, #mk-root textarea:focus { border-style: solid; border-color: #c4323f; background: #fff; box-shadow: 0 0 0 4px rgba(196,50,63,.12); }
+
+  .mk-wish { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+  .mk-wish b { flex: none; width: 34px; height: 34px; border-radius: 50%; background: #c4323f; color: #fff; display: grid; place-items: center;
+    font-family: 'Caveat', cursive, sans-serif; font-size: 22px; box-shadow: 0 3px 8px rgba(196,50,63,.4); }
+  .mk-add { background: none; border: 1.5px dashed #c4323f; color: #c4323f; border-radius: 20px; padding: 6px 16px; cursor: pointer;
+    font-family: 'Nunito', sans-serif; font-weight: 700; font-size: 14px; }
+  .mk-add:hover { background: rgba(196,50,63,.08); }
+
+  .mk-sign { font-family: 'Caveat', cursive, sans-serif; font-size: 28px; color: #a3202c; text-align: right; margin: 24px 0 4px; }
+
+  .mk-actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 26px; }
+  .mk-btn { border: 0; cursor: pointer; border-radius: 40px; padding: 14px 26px; font-family: 'Nunito', sans-serif; font-weight: 700; font-size: 16px;
+    transition: transform .15s, box-shadow .15s; }
+  .mk-btn:hover { transform: translateY(-2px); }
+  .mk-primary { background: linear-gradient(135deg, #e0404f, #a3202c); color: #fff; box-shadow: 0 8px 22px rgba(163,32,44,.5); font-size: 18px; padding: 16px 34px; }
+  .mk-ghost { background: #fff7e0; color: #7a2a1f; border: 1.5px solid #d8bf8a; }
+
+  .mk-error { color: #b3202c; font-weight: 700; text-align: center; min-height: 20px; margin-top: 10px; font-size: 14px; }
+
+  /* Результат */
+  #mk-result { display: none; margin-top: 8px; }
+  #mk-result.mk-show { display: block; animation: mk-in .7s both; }
+  .mk-seal { width: 84px; height: 84px; margin: -4px auto 12px; border-radius: 50%; display: grid; place-items: center; font-size: 38px;
+    background: radial-gradient(circle at 35% 30%, #e85563, #8f1823 70%); box-shadow: 0 6px 16px rgba(0,0,0,.4), inset 0 -4px 8px rgba(0,0,0,.3);
+    animation: mk-pop .6s cubic-bezier(.2,1.6,.4,1) both; }
+  @keyframes mk-pop { from { transform: scale(0) rotate(-90deg);} to { transform: none;} }
+  #mk-final { background: rgba(255,255,255,.6); border: 1px solid #d8bf8a; border-radius: 8px; padding: 18px; white-space: pre-wrap;
+    font-family: 'Caveat', cursive, sans-serif; font-size: 24px; line-height: 1.35; color: #1f2d6b; }
+  .mk-hint { text-align: center; color: #6b4a30; font-size: 14px; margin: 12px 0 0; }
+  .mk-toast { position: fixed; left: 50%; bottom: 28px; transform: translate(-50%, 80px); background: #1f7a3d; color: #fff; padding: 12px 22px; border-radius: 30px;
+    font-weight: 700; z-index: 10; transition: transform .35s; }
+  .mk-toast.mk-on { transform: translate(-50%, 0); }
+</style>
+</head>
+<body>
+<div id="mk-stars"></div>
+<canvas id="mk-snow"></canvas>
+
+<div id="mk-root">
+  <div class="mk-garland" id="mk-garland"></div>
+
+  <div class="mk-title">
+    <span class="mk-miko">🎅</span>
+    <h1>Письмо Святому Миколаю</h1>
+    <p>Заполни, нажми кнопку — и письмо полетит к волшебнику ✨</p>
+  </div>
+
+  <div class="mk-paper" id="mk-form">
+    <p class="mk-hello">Дорогой Святой Миколай!</p>
+    <p class="mk-lead">Пишет тебе человек, который весь год старался. Расскажу всё как есть 🎄</p>
+
+    <div class="mk-row">
+      <div class="mk-field"><label for="mk-name">Меня зовут</label><input type="text" id="mk-name" placeholder="Юлечка"></div>
+      <div class="mk-field"><label for="mk-age">Мне лет</label><input type="number" id="mk-age" min="1" max="120" placeholder="—"></div>
+      <div class="mk-field"><label for="mk-city">Живу в</label><input type="text" id="mk-city" placeholder="городе…"></div>
+    </div>
+
+    <div class="mk-field">
+      <label for="mk-good">Что хорошего я сделала в этом году ⭐</label>
+      <textarea id="mk-good" placeholder="Помогала, училась, достигла, порадовала…"></textarea>
+    </div>
+
+    <div class="mk-field">
+      <label for="mk-bad">В чём была не очень права и что исправлю 🙈</label>
+      <textarea id="mk-bad" placeholder="Можно признаться по-честному, Миколай всё равно знает 😉"></textarea>
+    </div>
+
+    <div class="mk-field">
+      <label>Мои желания 🎁</label>
+      <div id="mk-wishes"></div>
+      <button type="button" class="mk-add" id="mk-addwish">+ ещё желание</button>
+    </div>
+
+    <div class="mk-field">
+      <label for="mk-other">Что пожелать другим (или самому Миколаю) 💌</label>
+      <textarea id="mk-other" placeholder="Здоровья, тепла, чтобы олени не уставали…"></textarea>
+    </div>
+
+    <div class="mk-sign">Твоя <span id="mk-signname">…</span> ❤</div>
+
+    <div class="mk-actions">
+      <button type="button" class="mk-btn mk-primary" id="mk-send">✉ Запечатать письмо</button>
+    </div>
+    <div class="mk-error" id="mk-error"></div>
+  </div>
+
+  <div class="mk-paper" id="mk-result">
+    <div class="mk-seal">🎅</div>
+    <div id="mk-final"></div>
+    <div class="mk-actions">
+      <button type="button" class="mk-btn mk-primary" id="mk-tg">✈ Отправить в Telegram</button>
+      <button type="button" class="mk-btn mk-ghost" id="mk-copy">📋 Скопировать</button>
+      <button type="button" class="mk-btn mk-ghost" id="mk-dl">⬇ Скачать файл</button>
+      <button type="button" class="mk-btn mk-ghost" id="mk-edit">✎ Исправить</button>
+    </div>
+    <p class="mk-hint" id="mk-hint">Нажми «Отправить в Telegram», выбери чат с Димой и отправь. Волшебство доставит 🦌</p>
+  </div>
+</div>
+
+<div class="mk-toast" id="mk-toast"></div>
+
+<script>
+(function () {
+  /* ====== CONFIG ====== */
+  var CONFIG = {
+    endpoint: 'https://script.google.com/macros/s/AKfycbwlbLpNIx8d2csW8BMeyPiCn7NMN_Dlf4DCQWEeNFpBLgM6aT-1MbczeaG2aRRZak0B/exec',        // URL Google Apps Script Web App (…/exec) — письмо автоматически уйдёт в Google Sheet
+    email: '',            // например 'you@example.com' — если задано, появится кнопка «Отправить на почту»
+    tgUsername: '',       // например 'username' (без @) — если задано, откроется чат с этим пользователем
+    maxWishes: 8,
+    storageKey: 'mk_letter_v1'
+  };
+
+  var $ = function (id) { return document.getElementById(id); };
+
+  /* Гирлянда и звёзды */
+  var g = $('mk-garland');
+  for (var i = 0; i < 14; i++) { var b = document.createElement('div'); b.className = 'mk-bulb'; g.appendChild(b); }
+  var st = $('mk-stars');
+  for (var s = 0; s < 70; s++) {
+    var d = document.createElement('div'); d.className = 'mk-star';
+    d.style.left = Math.random() * 100 + '%'; d.style.top = Math.random() * 100 + '%';
+    d.style.animationDelay = (Math.random() * 3) + 's'; st.appendChild(d);
+  }
+
+  /* Снег */
+  var cv = $('mk-snow'), cx = cv.getContext('2d'), flakes = [];
+  function resize() { cv.width = innerWidth; cv.height = innerHeight; }
+  resize(); addEventListener('resize', resize);
+  for (var f = 0; f < 110; f++) flakes.push({ x: Math.random() * innerWidth, y: Math.random() * innerHeight, r: Math.random() * 2.8 + .8, v: Math.random() * 1 + .4, p: Math.random() * 6 });
+  (function snow() {
+    cx.clearRect(0, 0, cv.width, cv.height); cx.fillStyle = 'rgba(255,255,255,.85)';
+    flakes.forEach(function (o) {
+      o.y += o.v; o.p += .015; o.x += Math.sin(o.p) * .5;
+      if (o.y > cv.height + 5) { o.y = -5; o.x = Math.random() * cv.width; }
+      cx.beginPath(); cx.arc(o.x, o.y, o.r, 0, 6.283); cx.fill();
+    });
+    requestAnimationFrame(snow);
+  })();
+
+  /* Желания */
+  var wishBox = $('mk-wishes');
+  function addWish(val) {
+    var n = wishBox.children.length + 1;
+    if (n > CONFIG.maxWishes) return;
+    var row = document.createElement('div'); row.className = 'mk-wish';
+    row.innerHTML = '<b>' + n + '</b><input type="text" placeholder="Моё желание…">';
+    var inp = row.querySelector('input'); inp.value = val || ''; inp.addEventListener('input', save);
+    wishBox.appendChild(row);
+  }
+
+  /* Автосохранение */
+  var fields = ['mk-name', 'mk-age', 'mk-city', 'mk-good', 'mk-bad', 'mk-other'];
+  function save() {
+    var data = { wishes: [].map.call(wishBox.querySelectorAll('input'), function (i) { return i.value; }) };
+    fields.forEach(function (id) { data[id] = $(id).value; });
+    try { localStorage.setItem(CONFIG.storageKey, JSON.stringify(data)); } catch (e) {}
+    $('mk-signname').textContent = $('mk-name').value.trim() || '…';
+  }
+  function load() {
+    var data = null;
+    try { data = JSON.parse(localStorage.getItem(CONFIG.storageKey)); } catch (e) {}
+    if (data) { fields.forEach(function (id) { if (data[id] != null) $(id).value = data[id]; }); (data.wishes || []).forEach(addWish); }
+    while (wishBox.children.length < 3) addWish('');
+    $('mk-signname').textContent = $('mk-name').value.trim() || '…';
+  }
+  fields.forEach(function (id) { $(id).addEventListener('input', save); });
+  $('mk-addwish').addEventListener('click', function () { addWish(''); });
+  load();
+
+  /* Сборка письма */
+  var letter = '';
+  function build() {
+    var name = $('mk-name').value.trim(), age = $('mk-age').value.trim(), city = $('mk-city').value.trim();
+    var good = $('mk-good').value.trim(), bad = $('mk-bad').value.trim(), other = $('mk-other').value.trim();
+    var wishes = [].map.call(wishBox.querySelectorAll('input'), function (i) { return i.value.trim(); }).filter(Boolean);
+    var t = 'Дорогой Святой Миколай!\n\n';
+    t += 'Меня зовут ' + name + (age ? ', мне ' + age + ' лет' : '') + (city ? ', живу в ' + city : '') + '.\n\n';
+    if (good) t += 'Что хорошего я сделала в этом году:\n' + good + '\n\n';
+    if (bad) t += 'В чём была не права и что исправлю:\n' + bad + '\n\n';
+    t += 'Мои желания:\n' + wishes.map(function (w, i) { return (i + 1) + '. ' + w; }).join('\n') + '\n\n';
+    if (other) t += 'Пожелание другим:\n' + other + '\n\n';
+    t += 'С любовью и верой в чудеса,\n' + name + ' ❤\n';
+    t += '\n— ' + new Date().toLocaleDateString('ru-RU') + ' —';
+    return t;
+  }
+
+  function toast(msg) { var el = $('mk-toast'); el.textContent = msg; el.classList.add('mk-on'); setTimeout(function () { el.classList.remove('mk-on'); }, 2400); }
+
+  $('mk-send').addEventListener('click', function () {
+    var err = $('mk-error'); err.textContent = '';
+    var wishes = [].filter.call(wishBox.querySelectorAll('input'), function (i) { return i.value.trim(); });
+    if (!$('mk-name').value.trim()) { err.textContent = 'Напиши, как тебя зовут 🙂'; $('mk-name').focus(); return; }
+    if (!wishes.length) { err.textContent = 'Впиши хотя бы одно желание 🎁'; return; }
+    letter = build();
+    $('mk-final').textContent = letter;
+    $('mk-form').style.display = 'none';
+    $('mk-result').classList.add('mk-show');
+    scrollTo({ top: 0, behavior: 'smooth' });
+    confetti();
+    submitLetter();
+  });
+
+  var sent = false;
+  function submitLetter() {
+    var hint = $('mk-hint');
+    if (!CONFIG.endpoint) return;
+    if (sent) { hint.textContent = 'Письмо уже улетело к Миколаю ✓'; return; }
+    hint.textContent = 'Отправляю письмо… 🦌';
+    var payload = {
+      name: $('mk-name').value.trim(), age: $('mk-age').value.trim(), city: $('mk-city').value.trim(),
+      good: $('mk-good').value.trim(), bad: $('mk-bad').value.trim(),
+      wishes: [].map.call(wishBox.querySelectorAll('input'), function (i) { return i.value.trim(); }).filter(Boolean).join('\n'),
+      other: $('mk-other').value.trim(), letter: letter
+    };
+    fetch(CONFIG.endpoint, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) })
+      .then(function () { sent = true; hint.textContent = 'Письмо улетело к Миколаю ✓ Можно закрывать страницу 🎄'; try { localStorage.removeItem(CONFIG.storageKey); } catch (e) {} })
+      .catch(function () { hint.textContent = 'Не получилось отправить автоматически 😕 Нажми «Отправить в Telegram» или «Скачать файл».'; });
+  }
+
+  $('mk-edit').addEventListener('click', function () {
+    $('mk-result').classList.remove('mk-show'); $('mk-form').style.display = 'block'; scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  function copyText(cb) {
+    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(letter).then(cb, fallback); } else fallback();
+    function fallback() {
+      var ta = document.createElement('textarea'); ta.value = letter; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); } catch (e) {} document.body.removeChild(ta); cb();
+    }
+  }
+  $('mk-copy').addEventListener('click', function () { copyText(function () { toast('Скопировано ✓'); }); });
+
+  $('mk-tg').addEventListener('click', function () {
+    copyText(function () {
+      var url = CONFIG.tgUsername
+        ? 'https://t.me/' + CONFIG.tgUsername
+        : 'https://t.me/share/url?url=' + encodeURIComponent(' ') + '&text=' + encodeURIComponent(letter);
+      window.open(url, '_blank');
+      toast(CONFIG.tgUsername ? 'Письмо скопировано — вставь в чат (Ctrl+V)' : 'Выбери чат и отправь ✓');
+    });
+  });
+
+  $('mk-dl').addEventListener('click', function () {
+    var name = ($('mk-name').value.trim() || 'letter').replace(/[^\wа-яёіїєґ-]+/gi, '_');
+    var blob = new Blob(['﻿' + letter], { type: 'text/plain;charset=utf-8' });
+    var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'Письмо_Миколаю_' + name + '.txt';
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    toast('Файл сохранён — пришли его Диме 📎');
+  });
+
+  if (CONFIG.email) {
+    var mb = document.createElement('button'); mb.className = 'mk-btn mk-ghost'; mb.textContent = '✉ На почту';
+    mb.addEventListener('click', function () {
+      location.href = 'mailto:' + CONFIG.email + '?subject=' + encodeURIComponent('Письмо Святому Миколаю') + '&body=' + encodeURIComponent(letter);
+    });
+    $('mk-edit').parentNode.insertBefore(mb, $('mk-edit'));
+  }
+
+  /* Конфетти */
+  function confetti() {
+    var colors = ['#ff4d5e', '#ffd84d', '#5ee08a', '#5ab4ff', '#fff'];
+    for (var i = 0; i < 70; i++) {
+      var p = document.createElement('div');
+      p.style.cssText = 'position:fixed;top:-12px;z-index:9;pointer-events:none;width:8px;height:12px;border-radius:2px;background:' + colors[i % 5] + ';left:' + Math.random() * 100 + 'vw;';
+      document.body.appendChild(p);
+      p.animate([{ transform: 'translateY(0) rotate(0)', opacity: 1 }, { transform: 'translateY(' + (innerHeight + 40) + 'px) rotate(' + (360 + Math.random() * 540) + 'deg)', opacity: .8 }],
+        { duration: 2200 + Math.random() * 1800, delay: Math.random() * 500, easing: 'cubic-bezier(.3,.6,.6,1)' }).onfinish = (function (el) { return function () { el.remove(); }; })(p);
+    }
+  }
+})();
+</script>
+</body>
+</html>
