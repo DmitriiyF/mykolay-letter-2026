@@ -198,8 +198,8 @@
     </div>
 
     <div class="mk-field">
-      <label for="mk-bad">В чём была не очень права и что исправлю 🙈</label>
-      <textarea id="mk-bad" placeholder="Можно признаться по-честному, Миколай всё равно знает 😉"></textarea>
+      <label for="mk-bad">Что хочу исправить 🌱</label>
+      <textarea id="mk-bad" placeholder="Над чем хочу поработать в новом году…"></textarea>
     </div>
 
     <div class="mk-field">
@@ -313,7 +313,7 @@
     var t = 'Дорогой Святой Миколай!\n\n';
     t += 'Меня зовут ' + name + (age ? ', мне ' + age + ' лет' : '') + (city ? ', живу в ' + city : '') + '.\n\n';
     if (good) t += 'Что хорошего я сделала в этом году:\n' + good + '\n\n';
-    if (bad) t += 'В чём была не права и что исправлю:\n' + bad + '\n\n';
+    if (bad) t += 'Что хочу исправить:\n' + bad + '\n\n';
     t += 'Мои желания:\n' + wishes.map(function (w, i) { return (i + 1) + '. ' + w; }).join('\n') + '\n\n';
     if (other) t += 'Пожелание другим:\n' + other + '\n\n';
     t += 'С любовью и верой в чудеса,\n' + name + ' ❤\n';
